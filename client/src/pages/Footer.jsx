@@ -12,7 +12,7 @@ export default function Footer() {
             <h2>FundStarter</h2>
             <p>
               Helping creators turn bold ideas into reality. Discover projects,
-              support innovation, and be part of something meaningful.
+              support innovation, and be part of something meaningful. 
             </p>
           </div>
 

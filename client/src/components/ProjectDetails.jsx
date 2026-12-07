@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import ProjectUpdates from './ProjectUpdates';
 import CreateUpdate from './CreateUpdate';
 
@@ -56,13 +56,13 @@ export default function ProjectDetails() {
             {creatorEmail && (
               <div style={styles.creatorEmail}>{creatorEmail}</div>
             )}
-            <div style={styles.category}>{project.category}</div>
+
           </div>
         </div>
 
    
         <h2 style={styles.title}>{project.title}</h2>
-
+            <div style={styles.category}>{project.category}</div>
        
         <p style={styles.description}>{project.description}</p>
 
@@ -106,7 +106,7 @@ export default function ProjectDetails() {
               {/* actions */}
         {window.user?.role === "user" && (
           <div style={styles.buttonRow}>
-            <a href={`/project/${project._id}/contribute`} style={{ ...styles.primaryBtn, textAlign: 'center', textDecoration: 'none', display: 'inline-block' }}>Contribute</a>
+            <Link to={`/project/${project._id}/contribute`} style={{ ...styles.primaryBtn, textAlign: 'center', textDecoration: 'none', display: 'inline-block' }}>Contribute</Link>
           </div>
         )}
 
@@ -114,7 +114,7 @@ export default function ProjectDetails() {
         {
           window.user?.role === "creator" && (
             <div style={styles.buttonRow}>
-              <a href={`/project/${project._id}/edit`} style={{ ...styles.primaryBtn, textAlign: 'center', textDecoration: 'none', display: 'inline-block' }}>Edit Project</a>
+              <Link to={`/project/${project._id}/edit`} style={{ ...styles.primaryBtn, textAlign: 'center', textDecoration: 'none', display: 'inline-block' }}>Edit Project</Link>
             </div>
           )
         }
@@ -228,9 +228,12 @@ const styles = {
   },
 
   description: {
-    color: '#444',
+    color: '#fcfcfc',
     lineHeight: 1.6,
     marginBottom: 20,
+    background: '#3e54fbdd',
+    padding: '10px 12px',
+    borderRadius: 10,
   },
 
   section: {
