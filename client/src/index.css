@@ -301,8 +301,8 @@ a {
       color: #475569;
       font-size: .87rem;
       line-height: 1.55;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical
+      /* -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical */
 }
 
 .project-funding {
