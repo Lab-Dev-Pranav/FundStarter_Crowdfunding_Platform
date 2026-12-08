@@ -1,8 +1,10 @@
 
 import "./HeroPage.css";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Hero() {
+  const navigate = useNavigate();
   const [project, setProject] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -22,6 +24,11 @@ export default function Hero() {
         setLoading(false);
       });
   }, []);
+
+
+  const gotoproject = (id) => {
+    navigate(window.user ? '/project/' + id : '/auth');
+  };
 
   return (
     <section className="hero">
@@ -72,11 +79,11 @@ export default function Hero() {
                     <span>₹{project.goalAmount.toLocaleString()} goal</span>
                   </div>
                   <div className="funding-info">
-                    <span style={{ color: "#ffbe86" }}>
+                    <span style={{ color: "#f88c2c" }}>
                       ₹{(project.goalAmount - project.currentAmount).toLocaleString()} remaining
                     </span>
                   </div>
-                  <button onClick={() => window.location.href = `/project/${project._id}`}>View Project</button>
+                  <button onClick={() => gotoproject(project._id)}>View Project</button>
                 </>
               ) : (
                 <h4>No project found</h4>
