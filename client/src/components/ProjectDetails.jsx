@@ -8,6 +8,7 @@ export default function ProjectDetails() {
   const { id } = useParams();
   const [project, setProject] = useState(null);
   const [contributions, setContributions] = useState([]);
+  const [updatesVersion, setUpdatesVersion] = useState(0);
   useEffect(() => {
     axios.get("/api/projects/" + id).then((res) => {
       setProject(res.data);
@@ -138,9 +139,9 @@ export default function ProjectDetails() {
         </div>
         <aside className="details-updates">
           {window.user?.role === "creator" && (
-            <CreateUpdate onUpdateCreated={() => {}} />
+            <CreateUpdate onUpdateCreated={() => setUpdatesVersion((version) => version + 1)} />
           )}
-          <ProjectUpdates />
+          <ProjectUpdates refreshKey={updatesVersion} />
         </aside>
       </div>
     </section>

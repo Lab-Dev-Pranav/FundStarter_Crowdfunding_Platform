@@ -7,6 +7,7 @@ import ProjectList from './components/ProjectList';
 import ProjectDetails from './components/ProjectDetails';
 import ContributePage from './pages/ContributePage';
 import EditProject from './pages/EditProject';
+import AllUpdates from './pages/AllUpdates';
 import Footer from './pages/Footer';
 import './App.css'
 
@@ -39,6 +40,7 @@ function App() {
           <Route path="/project/:id" element={<RequireAuth><ProjectDetails /></RequireAuth>} />
           <Route path="/project/:id/contribute" element={<RequireAuth><ContributePage /></RequireAuth>} />
           <Route path="/project/:id/edit" element={<EditProject />} />
+          <Route path="/project/:id/updates" element={<RequireAuth><AllUpdates /></RequireAuth>} />
           <Route path="/auth" element={<AuthPage onLogin={handleLogin} />} />
         </Routes></main>
         <Footer />

@@ -566,7 +566,44 @@ background-color: #0f766d29;
 
 .update-card time {
       color: var(--muted);
-      font-size: .75rem
+      font-size: .75rem;
+      color: rgba(70, 68, 68, 0.555);
+}
+
+.all-updates-button {
+      width: 100%;
+      margin-top: 12px
+}
+
+.all-updates-page {
+      max-width: 820px;
+      padding: 46px 0
+}
+
+.all-updates-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px
+}
+
+.all-updates-header .eyebrow {
+      margin: 0 0 8px
+}
+
+.all-updates-list {
+      display: grid;
+      gap: 12px
+}
+
+.all-updates-list .update-card {
+      margin-top: 0
+}
+
+.all-updates-list .update-card h2 {
+      margin: 0;
+      font: 800 1.05rem Manrope, Inter, sans-serif
 }
 
 .auth-page {
@@ -610,6 +647,19 @@ background-color: #0f766d29;
       }
 
       .details-action .button {
+            width: 100%
+      }
+
+      .all-updates-page {
+            padding: 30px 0
+      }
+
+      .all-updates-header {
+            align-items: flex-start;
+            flex-direction: column
+      }
+
+      .all-updates-header .button {
             width: 100%
       }
 }
